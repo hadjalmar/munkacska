@@ -35,11 +35,11 @@ export default {
         <input v-model="name" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none" />
       </div>
       <div>
-        <label class="mb-1 block text-sm font-medium">E-mail cím</label>
+        <label class="mb-1 block text-sm font-medium">E-mail</label>
         <input v-model="email" type="email" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none" />
       </div>
       <div>
-        <label class="mb-1 block text-sm font-medium">Jelszó (min. 6 karakter)</label>
+        <label class="mb-1 block text-sm font-medium">Jelszó</label>
         <input v-model="password" type="password" minlength="6" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none" />
       </div>
       <button :disabled="loading" class="w-full rounded-lg bg-indigo-600 py-2 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">
