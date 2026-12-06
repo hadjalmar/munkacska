@@ -24,6 +24,20 @@ const lessons = mysqlTable(
   (table) => [index("room_time_idx").on(table.room, table.startTime, table.endTime)]
 );
 
+const bookings = mysqlTable(
+  "bookings",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    userId: int("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lessonId: int("lesson_id")
+      .notNull()
+      .references(() => lessons.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [unique("user_lesson_unique").on(table.userId, table.lessonId)]
+);
 
-module.exports = { users, lessons };
+module.exports = { users, lessons, bookings };
 
