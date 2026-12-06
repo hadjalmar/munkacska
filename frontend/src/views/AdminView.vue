@@ -93,4 +93,27 @@ export default {
         </div>
       </form>
     </section>
+      <section>
+      <h2 class="mb-3 text-xl font-bold">Meghirdetett órák</h2>
+      <p v-if="loading" class="text-slate-500">Betöltés…</p>
+      <p v-else-if="!lessons.length" class="text-slate-500">Még nincs meghirdetett óra.</p>
+      <div v-if="lessons.length" class="overflow-x-auto rounded-xl bg-white shadow">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead class="bg-slate-100 text-slate-600">
+            <tr><th class="p-3">Tantárgy</th><th class="p-3">Tanár</th><th class="p-3">Terem</th><th class="p-3">Időpont</th><th class="p-3">Jelentkezők</th><th class="p-3"></th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="l in lessons" :key="l.id" class="border-t border-slate-100">
+              <td class="p-3 font-medium">{{ l.subject }}</td>
+              <td class="p-3">{{ l.teacherName }}</td>
+              <td class="p-3">{{ l.room }}</td>
+              <td class="p-3">{{ formatRange(l.startTime, l.endTime) }}</td>
+              <td class="p-3">{{ l.booked }}/{{ l.capacity }}</td>
+              <td class="p-3 text-right"><button class="rounded border border-red-300 px-3 py-1 text-red-600 hover:bg-red-50" @click="remove(l)">Törlés</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </template>
