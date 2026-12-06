@@ -84,5 +84,14 @@ export default {
     <main class="mx-auto max-w-5xl px-4 py-6">
       <component :is="view" :key="effectivePath" />
     </main>
-
+ <div class="pointer-events-none fixed bottom-4 left-4 right-4 z-50 flex flex-col items-end gap-2 sm:left-auto">
+      <div
+        v-for="t in toast.items"
+        :key="t.id"
+        :class="['w-full rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg sm:w-80', t.type === 'error' ? 'bg-red-600' : 'bg-emerald-600']"
+      >
+        {{ t.message }}
+      </div>
+    </div>
+  </div>
 </template>
