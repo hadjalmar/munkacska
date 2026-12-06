@@ -9,7 +9,21 @@ const users = mysqlTable("users", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+const lessons = mysqlTable(
+  "lessons",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    teacherName: varchar("teacher_name", { length: 120 }).notNull(),
+    subject: varchar("subject", { length: 120 }).notNull(),
+    room: varchar("room", { length: 60 }).notNull(),
+    startTime: datetime("start_time", { mode: "date" }).notNull(),
+    endTime: datetime("end_time", { mode: "date" }).notNull(),
+    capacity: int("capacity").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [index("room_time_idx").on(table.room, table.startTime, table.endTime)]
+);
 
 
-module.exports = { users };
+module.exports = { users, lessons };
 
