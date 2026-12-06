@@ -30,7 +30,6 @@ export default {
           body: {
             ...this.form,
             capacity: Number(this.form.capacity),
-            // a datetime-local helyi időt ad, ISO-ra (UTC) alakítjuk
             startTime: new Date(this.form.startTime).toISOString(),
             endTime: new Date(this.form.endTime).toISOString(),
           },
@@ -39,7 +38,7 @@ export default {
         this.form = emptyForm()
         this.load()
       } catch (e) {
-        toast.error(e.message) // pl. teremütközés
+        toast.error(e.message) 
       } finally {
         this.saving = false
       }
