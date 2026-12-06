@@ -1,4 +1,3 @@
-// Külső csomag nélküli hitelesítés: scrypt jelszóhash + HS256 JWT (Node beépített crypto)
 const crypto = require("crypto");
 const { promisify } = require("util");
 
